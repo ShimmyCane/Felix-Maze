@@ -69,3 +69,5 @@
 - **Check each claim a sheet makes about itself with other code.** "No dead ends" was false in one corner of the rocket, because the maker had skipped cells the outline left with one way in.
 - **Check blurb facts before printing.** Search showed two well-known "facts" were shaky (a 4,000-year-old lock, goats on 60-degree slopes); they were left out.
 - **Eight directions make short puzzles.** In number hops, more choices meant a way out in 3 hops. Taking turns between straight and slanted hops made it 11.
+- **When a page is rebuilt, list what the old one could do and ask before dropping any of it.** V1's "Drive it" was replaced by drawing on top, and Jimmy missed it. _(2.4.0)_
+- **Test play with a real pointer, all the way to the end.** It showed that touching the cat after a wormhole jump sent it straight back. A tap now jumps; a drag walks.

@@ -3,17 +3,22 @@
 <title>Mazes to go · Felix Maze</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=2.3.0">
+<link rel="stylesheet" href="css/app.css?v=2.4.0">
 </head><body>
 <header class="top"><a class="btn" href="index.html" id="home" aria-label="Home">◀</a><h1>Mazes to go</h1></header>
 <main>
-  <div id="list"><p class="rule">36 tricky mazes. Each one fools you in its own way.</p><div class="row"><button class="btn go" id="all">🖨️ Print all 36</button><a class="btn" href="go/felix-mazes-to-go.pdf" download>📥 Save for the car</a><button class="btn" id="keys">🔑 Answers</button></div><div id="cards"></div></div>
-  <div id="one" hidden><p class="rule" id="rule"></p><div id="page"></div>
-    <div class="row"><button class="btn" id="undo">↩ Back</button><button class="btn" id="clear">🧽 Clean</button><button class="btn" id="print">🖨️ Print</button><a class="btn on" id="steal">✏️ Steal this trick</a></div><p id="about"></p><p id="code"></p></div>
+  <div id="list"><p class="rule">36 tricky mazes. Tap one to play, or print them.</p><div class="row"><button class="btn go" id="all">🖨️ Print all 36</button><a class="btn" href="go/felix-mazes-to-go.pdf" download>📥 Save for the car</a><button class="btn" id="keys">🔑 Answers</button></div><div id="cards"></div></div>
+  <div id="one" hidden><p class="rule" id="rule"></p><p class="tell" id="tell" role="status"></p><div id="page"></div>
+    <div class="row tools"><button class="btn" id="undo">↩ Back</button><button class="btn" id="hint">💡 Hint</button><button class="btn" id="watch" hidden>▶ Watch it</button><button class="btn" id="short" hidden>🎬 Short way</button><a class="btn go" id="nextOne" hidden>Next maze ▶</a><button class="btn" id="clear">⟲ Start over</button><button class="btn" id="mode">✏️ Draw</button><button class="btn" id="big">⛶ Big</button></div>
+    <div class="row" id="pad" hidden><button class="btn" data-k="ArrowLeft" aria-label="Left">◀</button><button class="btn" data-k="ArrowUp" aria-label="Up">▲</button><button class="btn" data-k="ArrowDown" aria-label="Down">▼</button><button class="btn" data-k="ArrowRight" aria-label="Right">▶</button></div>
+    <p id="about"></p><p id="code"></p><div class="row"><button class="btn" id="print">🖨️ Print</button><a class="btn on" id="steal">✏️ Steal this trick</a></div></div>
 </main>
 <div class="pages" id="pages"></div>
-<script src="js/ui.js?v=2.3.0"></script>
-<script src="js/art.js?v=2.3.0"></script>
-<script src="js/go-mazes.js?v=2.3.0"></script>
-<script src="js/go.js?v=2.3.0"></script>
+<script src="js/ui.js?v=2.4.0"></script>
+<script src="js/art.js?v=2.4.0"></script>
+<script src="js/sound.js?v=2.4.0"></script>
+<script src="js/go-mazes.js?v=2.4.0"></script>
+<script src="js/go-data.js?v=2.4.0"></script>
+<script src="js/go-play.js?v=2.4.0"></script>
+<script src="js/go.js?v=2.4.0"></script>
 </body></html>

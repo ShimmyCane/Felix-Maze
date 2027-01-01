@@ -19,7 +19,7 @@ Every sheet has a serial like **813-407**, on top and again at the bottom. On `g
 
 1. Write its function in `tools/make_thirty.js` and add a line at the end of `LIST` in `tools/make_go.js`. Give it an idea no other sheet has.
 2. To retire one, keep its line and counter here, marked retired.
-3. Make the files, teach `tests/go_test.js` to solve it with separate code, and look at the printed page.
+3. Give it its rule in `js/go-play.js`, so it can be played. Make the files, teach `tests/go_test.js` to solve it with separate code, and look at the printed page.
 
 ## The list
 

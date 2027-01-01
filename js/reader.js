@@ -1,23 +1,32 @@
 /* Reads a photo of a drawn maze. It never adds, moves or repairs a line: it only says where the pencil is.
-   read(rgba, w, h, {gap}) -> { w, h, ink, open, width, start, goal }
+   read(rgba, w, h, {gap}) -> { w, h, ink, open, width, found, candies }
      ink   1 where a pencil line is     open  1 where the cat can stand
      gap   how big a hole in a wall still counts as closed (pixels)
    Works the same in the browser and in Node (tests/reader_test.js). */
 (function (root) {
   "use strict";
 
-  // Dark compared with the paper around it, so a shadow across the page is not a wall.
+  // Slide a window along rows, then columns, keeping the biggest (or smallest) value.
+  function spread(src, w, h, r, big) {
+    const pick = big ? Math.max : Math.min, a = new Float32Array(w * h), b = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = src[y * w + x]; for (let k = Math.max(0, x - r); k <= Math.min(w - 1, x + r); k++) v = pick(v, src[y * w + k]); a[y * w + x] = v; }
+    for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - r), y1 = Math.min(h - 1, y + r); for (let x = 0; x < w; x++) { let v = a[y * w + x]; for (let k = y0; k <= y1; k++) v = pick(v, a[k * w + x]); b[y * w + x] = v; } }
+    return b;
+  }
+
+  // A pencil line is thin and darker than the paper on BOTH sides. The edge of a shadow is darker than one side only, so it is not a line.
   function findInk(px, w, h) {
-    const g = new Float32Array(w * h);
-    for (let i = 0; i < g.length; i++) g[i] = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11;
-    const W = w + 1, sum = new Float64Array(W * (h + 1));
-    for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += g[y * w + x]; sum[(y + 1) * W + x + 1] = sum[y * W + x + 1] + row; } }
-    const r = Math.max(8, Math.round(Math.max(w, h) / 24)), ink = new Uint8Array(w * h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1), y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
-      const mean = (sum[y1 * W + x1] - sum[y0 * W + x1] - sum[y1 * W + x0] + sum[y0 * W + x0]) / ((x1 - x0) * (y1 - y0));
-      if (g[y * w + x] < mean * .86 - 2) ink[y * w + x] = 1;
+    const raw = new Float32Array(w * h), g = new Float32Array(w * h);
+    for (let i = 0; i < raw.length; i++) raw[i] = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { // smooth away camera grain
+      const l = x ? -1 : 0, r = x < w - 1 ? 1 : 0, u = y ? -w : 0, d = y < h - 1 ? w : 0, i = y * w + x;
+      g[i] = (raw[i] * 4 + (raw[i + l] + raw[i + r] + raw[i + u] + raw[i + d]) * 2 + raw[i + u + l] + raw[i + u + r] + raw[i + d + l] + raw[i + d + r]) / 16;
     }
+    const R = Math.max(5, Math.round(Math.max(w, h) / 90)), paper = spread(spread(g, w, h, R, true), w, h, R, false);
+    // A faint line counts only where it joins a sure one.
+    const ink = new Uint8Array(w * h), faint = new Uint8Array(w * h), q = [];
+    for (let i = 0; i < ink.length; i++) { if (g[i] < paper[i] * .89 - 2) { ink[i] = 1; q.push(i); } else if (g[i] < paper[i] * .94 - 2) faint[i] = 1; }
+    while (q.length) { const i = q.pop(), x = i % w; for (let dy = -w; dy <= w; dy += w) for (let dx = -1; dx <= 1; dx++) { const n = i + dy + dx; if (x + dx >= 0 && x + dx < w && n >= 0 && n < ink.length && faint[n] && !ink[n]) { ink[n] = 1; q.push(n); } } }
     return ink;
   }
 
@@ -40,23 +49,22 @@
     return out;
   }
 
-  // A green candy is the start and a red candy is the finish. Only round, solid, vivid spots count, so coloured pencil walls stay walls.
-  function candy(px, w, h, want) {
-    const m = new Uint8Array(w * h);
-    for (let i = 0; i < m.length; i++) {
-      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2], hi = Math.max(r, g, b), lo = Math.min(r, g, b);
-      if (hi < 60 || (hi - lo) / hi < .42) continue;
-      let hue = hi === r ? (g - b) / (hi - lo) : hi === g ? 2 + (b - r) / (hi - lo) : 4 + (r - g) / (hi - lo);
-      hue = (hue * 60 + 360) % 360;
-      if (want === "green" ? hue > 75 && hue < 170 : hue > 340 || hue < 14) m[i] = 1;
+  // Candy pieces: green = start, red = finish, yellow = treat, purple = ghost.
+  // Only round, solid, vivid spots count, so coloured pencil walls stay walls.
+  const SWEETS = { cat: (h, v, s) => h > 75 && h < 170, star: (h, v, s) => h > 340 || h < 14, treat: (h, v, s) => h > 40 && h < 68 && s > .55, ghost: (h, v, s) => h > 255 && h < 335 };
+  function candies(px, w, h) {
+    const names = Object.keys(SWEETS), masks = names.map(() => new Uint8Array(w * h)), all = w * h, out = [];
+    for (let i = 0; i < all; i++) {
+      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2], hi = Math.max(r, g, b), lo = Math.min(r, g, b), s = hi ? (hi - lo) / hi : 0;
+      if (hi < 50 || s < .42) continue;
+      const hue = ((hi === r ? (g - b) / (hi - lo) : hi === g ? 2 + (b - r) / (hi - lo) : 4 + (r - g) / (hi - lo)) * 60 + 360) % 360;
+      names.forEach((n, k) => { if (SWEETS[n](hue, hi, s)) masks[k][i] = 1; });
     }
-    const all = w * h; let best = null;
-    for (const p of pieces(m, w, h)) {
-      const bw = p.x1 - p.x0 + 1, bh = p.y1 - p.y0 + 1;
-      if (p.n < all * .0002 || p.n > all * .02 || bw / bh < .6 || bw / bh > 1.67 || p.n / (bw * bh) < .6) continue;
-      if (!best || p.n > best.n) best = p;
-    }
-    return best;
+    names.forEach((type, k) => {
+      const ok = pieces(masks[k], w, h).filter(p => { const bw = p.x1 - p.x0 + 1, bh = p.y1 - p.y0 + 1; return p.n > all * .0002 && p.n < all * .02 && bw / bh > .6 && bw / bh < 1.67 && p.n / (bw * bh) > .6; });
+      ok.sort((a, b) => b.n - a.n).slice(0, type === "cat" || type === "star" ? 1 : 8).forEach(p => out.push(Object.assign({ type }, p)));
+    });
+    return out;
   }
 
   // Distance from every pixel to the nearest marked one (3-4 chamfer, close enough to real distance).
@@ -83,9 +91,9 @@
   function read(px, w, h, opt) {
     const gap = opt && opt.gap != null ? opt.gap : 4;
     let ink = findInk(px, w, h);
-    const g = candy(px, w, h, "green"), r = candy(px, w, h, "red");
+    const sweets = candies(px, w, h);
     // lift the candies (and their shadows) off the page before looking at the lines
-    for (const c of [g, r]) if (c) {
+    for (const c of sweets) {
       const R = Math.max(c.x1 - c.x0, c.y1 - c.y0) / 2 + 4;
       for (let y = Math.max(0, Math.floor(c.y - R)); y <= Math.min(h - 1, c.y + R); y++) for (let x = Math.max(0, Math.floor(c.x - R)); x <= Math.min(w - 1, c.x + R); x++)
         if (Math.hypot(x - c.x, y - c.y) <= R) ink[y * w + x] = 0;
@@ -118,8 +126,7 @@
 
     const open = new Uint8Array(w * h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (d[i] > gap / 2 && od[(y + pad) * W + x + pad] > R) open[i] = 1; }
-    const spot = c => c ? { x: Math.round(c.x), y: Math.round(c.y) } : null;
-    return { w, h, ink, open, d, width: half * 2, found, start: spot(g), goal: spot(r) };
+    return { w, h, ink, open, d, width: half * 2, found, candies: sweets.map(c => ({ type: c.type, x: Math.round(c.x), y: Math.round(c.y) })) };
   }
 
   // The nearest place the cat can stand, or -1 when the tap is far from any path.
@@ -140,19 +147,35 @@
     return dist;
   }
 
-  // Follow a finger: the walk from `from` toward (x, y), at most `max` steps. Never through a wall.
-  function toward(m, from, x, y, max) {
-    const prev = new Map([[from, -1]]), q = [from], dep = [0];
-    const e = i => Math.hypot(i % m.w - x, ((i / m.w) | 0) - y);
-    let best = from, be = e(from);
-    for (let a = 0; a < q.length; a++) {
-      if (dep[a] >= max) continue;
-      near4(q[a], m.w, m.h, n => { if (m.open[n] && !prev.has(n)) { prev.set(n, q[a]); q.push(n); dep.push(dep[a] + 1); const v = e(n); if (v < be - .01) { be = v; best = n; } } });
+  // Follow a finger: the walk from `from` toward (x, y), looking at most `far` steps ahead. Never through a wall.
+  let mark = null, prev = null, dep = null, line = null, turn = 0;
+  function toward(m, from, x, y, far) {
+    if (!mark || mark.length !== m.open.length) { mark = new Int32Array(m.open.length); prev = new Int32Array(m.open.length); dep = new Int32Array(m.open.length); line = new Int32Array(m.open.length); turn = 0; }
+    const w = m.w, e = i => Math.hypot(i % w - x, ((i / w) | 0) - y); let a = 0, b = 0, best = from, be = e(from);
+    mark[from] = ++turn; prev[from] = -1; dep[from] = 0; line[b++] = from;
+    while (a < b && be > 1) {
+      const i = line[a++]; if (dep[i] >= far) break;
+      const px = i % w, step = n => { if (m.open[n] && mark[n] !== turn) { mark[n] = turn; prev[n] = i; dep[n] = dep[i] + 1; line[b++] = n; const v = e(n); if (v < be - .01) { be = v; best = n; } } };
+      const across = () => { if (px) step(i - 1); if (px < w - 1) step(i + 1); }, along = () => { if (i >= w) step(i - w); if (i < w * (m.h - 1)) step(i + w); };
+      if ((px + ((i / w) | 0)) & 1) { across(); along(); } else { along(); across(); } // taking turns makes slanted walks slanted
     }
-    const way = []; for (let i = best; i !== from; i = prev.get(i)) way.push(i);
+    const way = []; for (let i = best; i !== from; i = prev[i]) way.push(i);
     return way.reverse();
   }
 
-  const api = { read, snap, flood, toward };
+  // Where a walk turned around: it was getting farther from the finish, then came back. toGoal = flood from the finish.
+  function fooled(m, trail, toGoal) {
+    const need = m.width * 1.1, out = []; let low = Infinity, top = -Infinity, at = -1;
+    for (const i of trail) {
+      const v = toGoal[i]; if (v < 0) continue;
+      if (at < 0) { if (v < low) low = v; if (v > low + need) { top = v; at = i; } }
+      else if (v > top) { top = v; at = i; }
+      else if (v < top - need) { out.push(at); at = -1; low = v; }
+    }
+    if (at >= 0) out.push(at);
+    return out;
+  }
+
+  const api = { read, snap, flood, toward, fooled };
   if (typeof module !== "undefined") module.exports = api; else root.FMZReader = api;
 })(this);

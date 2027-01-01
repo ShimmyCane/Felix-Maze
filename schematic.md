@@ -1,7 +1,7 @@
 # Felix Maze V2: Schematic
 
-**Status:** first draft (2.0.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
-**Platform:** plain HTML/CSS/JS, no build, GitHub Pages. No database.
+**Status:** second draft (2.1.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
+**Platform:** plain HTML/CSS/JS, no build, GitHub Pages. No database; kept mazes live in the browser.
 **Conversation:** `convo/convo v2.0.md` (open) · **Old version:** `V1/`
 
 ## Why start again
@@ -39,39 +39,40 @@ Details, links and how sure we are: `research/maze_making.md`.
 
 | | Concept | What it is | Status |
 |---|---|---|---|
-| A | **Play your maze** | Photo or live camera. His drawing is the board and a cat walks in it. A green Skittle marks the start and a red one the finish, read by colour as in Felix skittles | **Draft built** |
-| B | **Trick cards** | One move per card, with a nearly empty page to print. The last card is his own trick | **Draft built** |
-| C | **Watch them get lost** | Someone plays his maze, then he sees their trail, wrong turns and all. He finds out which trick worked | **Next**, if A reads his real drawings |
-| D | **Candy pieces** | Skittles as maze parts: yellow to collect, purple is a door, orange is a monster. He moves the candy and the game changes, without redrawing | Seed |
-| E | **Felix's maze book** | His mazes with his titles and his named tricks, printed as a real book to give away | Seed |
+| A | **Play your maze** | Photo or live camera. His drawing is the board and a kitten runs in it, leaving paw prints | **Built** |
+| B | **Trick cards** | One move per card. A kitten acts it out and gets fooled. Prints a nearly empty page. 🎲 gives a silly starting point ("A lost sock is stuck in a whale's tummy"). The last card is his own trick | **Built** |
+| C | **Watch them get lost** | After each turn the walk replays with a "?" where his maze fooled someone. Up to four players together | **Built** |
+| D | **Pieces** | He adds fish, ghosts, keys and doors, by finger or with candy on the paper: green cat, red star, yellow fish, purple ghost | **Built** (candy not tried with real Skittles) |
+| E | **My mazes** | A shelf of his named mazes on the home page. Later: print them as a real book to give away | Shelf **built**, book is a seed |
 | F | **Maze mail** | Draw half, post it to a cousin or grandparent, they draw the other half | Seed, needs no code |
 | G | **Steal from a master** | One famous maze a month. Find one trick in it and use it | Seed |
 
-**Recommended order:** A and B now, then C. C is the strongest idea here: watching a real person get lost teaches more about maze-making than any tip. E gives it somewhere to end up. D is the most playful, and waits until candy reads well from real photos.
+**Next:** try it on his real drawings. Then the book (E), because a maker needs somewhere for finished work to go.
 
-Left out on purpose: AI drawing or finishing a maze, a "maze score", streaks, more worksheets.
+Left out on purpose: AI drawing or finishing a maze, a "maze score", streaks, more worksheets. The "?" is about the person playing, never a mark on Felix. Turning back for a fish, a key or a ghost doesn't count as fooled.
 
 ## Live Photo maze: how it works
 
 `js/reader.js` (no library, no AI, nothing uploaded):
 
-1. Shrink the picture to 720 px. Mark pixels darker than the paper *around them*, so a shadow isn't a wall.
-2. Find a round green and a round red spot for start and finish. Otherwise he taps them.
-3. Measure the typical path width. Keep the cat a little away from walls, so a tiny pencil gap is not a door (adjustable in ⚙️).
+1. Shrink the picture to 720 px. A line is thin and darker than the paper on **both** sides, so the edge of a shadow isn't a wall. Faint pencil counts where it joins a surer line.
+2. Find round, vivid candy spots and turn them into pieces. Otherwise he taps them in.
+3. Measure the typical road width. Keep the cat a little away from walls, so a tiny pencil gap is not a door (adjustable in ⚙️).
 4. Work out what is outside the drawing, so the cat can't just walk around it.
 5. The cat follows a finger only through white paper.
 
-**Limits:** dark pen on plain white paper, filling most of the picture. Lined or squared paper will read as walls. Drawn bridges don't work: the cat sees a crossing as walls. Coloured-in areas may read as walls. Very wide doors in the outer wall may let the "outside" leak in.
+**Limits:** plain white paper, filling most of the picture. Lined or squared paper will read as walls. Drawn bridges don't work: the cat sees a crossing as walls. Coloured-in areas may read as walls. Very wide doors in the outer wall may let the "outside" leak in.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `index.html` · `tricks.html` · `photo.html` | Home (two doors) · trick cards and printing · play your maze |
-| `js/reader.js` · `js/photo.js` | Reads the drawing · camera, touch and the cat |
-| `js/tricks.js` | The cards: one row each |
+| `index.html` · `tricks.html` · `photo.html` | Home and shelf · trick cards, idea dice, printing · play your maze |
+| `js/reader.js` · `js/photo.js` | Reads the drawing, finds where a walker turned back · the board, pieces, playing, replay, camera |
+| `js/tricks.js` | The cards (one row each), the silly ideas, the acting kitten |
+| `js/art.js` · `js/sound.js` · `js/shelf.js` | Kitten and pieces · sounds made in the page · mazes kept in this browser |
 | `js/ui.js` · `css/app.css` | ⚙️, opt-in errors, version · the look |
-| `js/testdrawing.js` · `tests/` | A wobbly stand-in photo · reader tests and browser smoke test |
+| `js/testdrawing.js` · `tests/` | Two stand-in photos · reader tests and browser smoke test |
 
 ## How we'll know it works
 

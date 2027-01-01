@@ -3,19 +3,41 @@
 <title>Felix Maze</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=2.0.0">
+<link rel="stylesheet" href="css/app.css?v=2.1.0">
 </head><body>
 <header class="top"><h1>Felix Maze</h1></header>
 <main>
-  <div class="big">
-    <a class="tile" href="tricks.html" style="background:var(--peach)">
-      <svg viewBox="0 0 240 130" aria-hidden="true"><path d="M34 14h146v102H34z" fill="#fff" stroke="#3b3248" stroke-width="4" stroke-linejoin="round"/><path d="M52 34h60v30M52 60v38h46M134 34v44" fill="none" stroke="#3b3248" stroke-width="4" stroke-linecap="round"/><path d="M134 82l58-62 16 15-58 62-20 5z" fill="#ffe58f" stroke="#3b3248" stroke-width="4" stroke-linejoin="round"/></svg>
-      <b>1. Draw a maze</b><span>Pick a trick. Use real paper.</span></a>
-    <a class="tile" href="photo.html" style="background:var(--mint)">
-      <svg viewBox="0 0 240 130" aria-hidden="true"><path d="M50 32h36l10-16h48l10 16h36v82H50z" fill="#fff" stroke="#3b3248" stroke-width="4" stroke-linejoin="round"/><circle cx="120" cy="72" r="30" fill="#e3d7ff" stroke="#3b3248" stroke-width="4"/><path d="M104 74v-18l9 7h14l9-7v18c0 20-32 20-32 0z" fill="#ffd8b8" stroke="#3b3248" stroke-width="3" stroke-linejoin="round"/><path d="M114 73h.1M126 73h.1" stroke="#3b3248" stroke-width="5" stroke-linecap="round"/></svg>
-      <b>2. Play your maze</b><span>Take a photo. The cat walks in it.</span></a>
-  </div>
+  <div class="hero"><svg viewBox="0 0 900 360" role="img" aria-label="A kitten walking out of a drawing">
+<rect width="900" height="360" fill="#c8f0e0"/><path d="M-900 292Q-400 270 0 300Q220 262 450 292T900 280Q1400 262 1800 290V360H-900Z" fill="#9fdcc2"/>
+<g transform="rotate(-4 330 170)"><rect x="96" y="42" width="470" height="276" rx="6" fill="#3b3248" opacity=".18"/><rect x="86" y="32" width="470" height="276" rx="6" fill="#fffdf6" stroke="#3b3248" stroke-width="6"/>
+<path d="M556 150C500 158 470 110 410 92S250 60 170 96S104 220 160 262S330 290 400 272S500 230 556 206M420 142C360 120 270 104 214 130S160 210 206 230M214 130C230 160 250 172 284 166M252 246C330 252 380 236 420 200S470 178 500 180M330 158C352 170 352 200 322 210S268 200 262 206M410 92C400 112 396 120 420 142" fill="none" stroke="#3b3248" stroke-width="7" stroke-linecap="round"/></g>
+<g fill="#e0604a"><circle cx="470" cy="166" r="6"/><circle cx="505" cy="158" r="6"/><circle cx="540" cy="170" r="6"/><circle cx="575" cy="160" r="6"/><circle cx="612" cy="174" r="6"/><circle cx="646" cy="166" r="6"/></g>
+<g stroke="#3b3248" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M806 296C872 300 880 240 850 226C834 218 826 236 840 244" fill="none" stroke="#3b3248" stroke-width="24"/><path d="M806 296C872 300 880 240 850 226C834 218 826 236 840 244" fill="none" stroke="#ffb870" stroke-width="12"/><path d="M694 190C668 240 672 304 690 310H806C826 300 826 236 798 190Z" fill="#ffb870"/><path d="M726 310V276M766 310V276" fill="none"/></g><path d="M682 246H700M680 268H698M810 246H794M814 268H796" stroke="#e0813a" stroke-width="8" stroke-linecap="round"/>
+<g id="heroCat" transform="translate(671 66) scale(1.5)"></g>
+<g transform="translate(420 334) rotate(-9)"><path d="M0 0H190L226 13L190 26H0Z" fill="#ffd84d" stroke="#3b3248" stroke-width="6" stroke-linejoin="round"/><path d="M190 0L226 13L190 26Z" fill="#ffe9cf" stroke="#3b3248" stroke-width="6" stroke-linejoin="round"/><path d="M0 0H-26V26H0Z" fill="#ff9e8a" stroke="#3b3248" stroke-width="6" stroke-linejoin="round"/></g></svg></div>
+  <div class="doors"><a class="btn go" href="tricks.html">✏️ Draw a maze</a><a class="btn on" href="photo.html">📷 Play your maze</a></div>
+  <h2 class="shelfh">My mazes</h2>
+  <div class="shelf" id="shelf"></div>
   <a class="old" href="V1/index.html">The old mazes</a>
 </main>
-<script src="js/ui.js?v=2.0.0"></script>
+<script src="js/ui.js?v=2.1.0"></script>
+<script src="js/art.js?v=2.1.0"></script>
+<script src="js/shelf.js?v=2.1.0"></script>
+<script>
+(function () {
+  document.getElementById("heroCat").innerHTML = FMZArt.raw("cat");
+  const box = document.getElementById("shelf");
+  function render() {
+    box.textContent = ""; const all = FMZShelf.all();
+    if (!all.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing here yet. The first one is yours."; box.append(p); }
+    all.forEach(m => {
+      const d = document.createElement("div"), a = document.createElement("a"), im = document.createElement("img"), b = document.createElement("b"), s = document.createElement("small"), x = document.createElement("button");
+      d.className = "pin"; a.href = "photo.html#" + m.id; im.src = m.img; im.alt = ""; b.textContent = m.name; s.textContent = m.date; x.textContent = "🗑️"; x.setAttribute("aria-label", "Throw away " + m.name);
+      x.onclick = () => { if (confirm("Throw away “" + m.name + "”? You can't get it back.")) { FMZShelf.drop(m.id); render(); } };
+      a.append(im, b, s); d.append(a, x); box.append(d);
+    });
+  }
+  render();
+})();
+</script>
 </body></html>

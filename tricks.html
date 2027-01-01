@@ -3,34 +3,38 @@
 <title>Maze tricks · Felix Maze</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=2.0.0">
+<link rel="stylesheet" href="css/app.css?v=2.1.0">
 </head><body>
-<header class="top"><a class="btn" href="index.html" aria-label="Home">◀</a><h1 id="head">Pick a trick</h1></header>
+<header class="top"><a class="btn" href="index.html" aria-label="Home">◀</a><h1 id="head" style="margin-right:auto">Pick a trick</h1><button class="btn on" id="dice">🎲 Silly idea</button></header>
 <main>
+  <p class="idea" id="idea" hidden></p>
   <div class="cards" id="cards"></div>
   <div id="one" hidden>
     <div class="show"><div id="art"></div><div><h2 id="name"></h2><p id="do"></p><p class="ask" id="ask"></p><small id="about"></small>
-      <div class="row"><button class="btn go" id="print">🖨️ Paper with this trick</button><button class="btn" id="all">Other tricks</button></div></div></div>
-    <p><a class="btn" href="photo.html">📷 I drew it. Play it!</a></p>
+      <div class="row"><button class="btn" id="play" hidden>▶ Again</button><button class="btn go" id="print">🖨️ Paper</button><button class="btn" id="all">Other tricks</button></div></div></div>
+    <p><a class="btn on" href="photo.html">📷 I drew it. Play it!</a></p>
   </div>
 </main>
 <section class="sheet"><div class="strip"><div id="pArt"></div><div><b id="pName"></b><span id="pAsk"></span></div></div><div class="blank"></div><div class="foot"><span>This maze is called:</span><span>Felix Maze</span></div></section>
-<script src="js/ui.js?v=2.0.0"></script>
-<script src="js/tricks.js?v=2.0.0"></script>
+<script src="js/ui.js?v=2.1.0"></script>
+<script src="js/art.js?v=2.1.0"></script>
+<script src="js/tricks.js?v=2.1.0"></script>
 <script>
 (function () {
-  const $ = id => document.getElementById(id), T = window.FMZTricks;
+  const $ = id => document.getElementById(id), T = window.FMZTricks; let stop = null, idea = "", now = null;
   $("cards").innerHTML = T.map(t => '<button class="trick" data-id="' + t.id + '">' + FMZTrickArt(t) + "<b>" + t.name + "</b></button>").join("");
   $("cards").onclick = e => { const b = e.target.closest(".trick"); if (b) location.hash = b.dataset.id; };
   $("all").onclick = () => { location.hash = ""; };
   $("print").onclick = () => print();
+  $("dice").onclick = () => { idea = FMZIdea(); const other = T.filter(t => t !== now && t.id !== "mine"), t = other[Math.floor(Math.random() * other.length)]; if (location.hash.slice(1) === t.id) route(); else location.hash = t.id; };
+  function act() { if (stop) stop(); $("play").hidden = true; stop = FMZAct($("art"), now, () => { $("play").hidden = !now.go; }); }
+  $("play").onclick = act;
   function route() {
-    const t = T.find(t => t.id === location.hash.slice(1));
-    $("cards").hidden = !!t; $("one").hidden = !t; $("head").textContent = t ? "Try this" : "Pick a trick";
-    if (!t) return;
-    $("art").innerHTML = $("pArt").innerHTML = FMZTrickArt(t);
-    $("name").textContent = $("pName").textContent = t.name; $("do").textContent = t.do; $("ask").textContent = t.ask; $("pAsk").textContent = t.do + " " + t.ask; $("about").textContent = t.about;
-    scrollTo(0, 0);
+    now = T.find(t => t.id === location.hash.slice(1)) || null; if (stop) { stop(); stop = null; } if (!now) idea = "";
+    $("cards").hidden = !!now; $("one").hidden = !now; $("head").textContent = now ? "Try this" : "Pick a trick"; $("idea").hidden = !idea; $("idea").textContent = idea;
+    if (!now) return;
+    $("pArt").innerHTML = FMZTrickArt(now); $("name").textContent = now.name; $("pName").textContent = idea || now.name; $("do").textContent = now.do; $("ask").textContent = now.ask; $("pAsk").textContent = now.do + " " + now.ask; $("about").textContent = now.about;
+    act(); scrollTo(0, 0);
   }
   addEventListener("hashchange", route); route();
 })();

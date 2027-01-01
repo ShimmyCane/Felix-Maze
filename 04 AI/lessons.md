@@ -61,3 +61,6 @@
 - **Stop the walk around the outside** of a hand-drawn maze by rolling a ball wider than the paths in from the photo's edge: what it reaches is outside. Works with doors in the outer wall.
 - **Gap tolerance is clearance.** Keeping the walker a few pixels from ink closes pencil gaps without altering the drawing.
 - **Tests that compare two results must also check that each is valid.** "Same with and without shadow" passed because both said no way through: the test maze itself was unsolvable.
+- **"Not good enough" on 2.0.0:** it explained ideas instead of letting a child feel them. Act a trick out; give the drawing life, pieces and an audience; build the concept you called strongest instead of listing it.
+- **Find pencil lines by "darker on both sides"** (local closing), not "darker than average": a hard shadow edge passes the second test, not the first.
+- **Check the test scene matches the child's work.** V1 notes said free-flowing mazes; the first stand-in was all right angles.

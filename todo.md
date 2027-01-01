@@ -7,9 +7,10 @@
 - [ ] Jimmy answers `convo/convo v2.0.md`
 
 ## Next
-- [ ] C: keep a player's whole trail, wrong turns too, and replay it for Felix
+- [ ] Candy pieces with real Skittles in real light
+- [ ] Print the shelf as a book
 - [ ] Straighten a photo taken at an angle, if real photos need it
 - [ ] Trick cards: drop the ones he ignores, add the ones he names
 
 ## Seeds
-- [ ] D candy pieces · E maze book · F maze mail · G steal from a master (`schematic.md`)
+- [ ] F maze mail · G steal from a master (`schematic.md`)

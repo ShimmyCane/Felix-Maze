@@ -1,6 +1,6 @@
 # Felix Maze V2: Schematic
 
-**Status:** fourth draft (2.3.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
+**Status:** fifth draft (2.4.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
 **Platform:** plain HTML/CSS/JS, no build, GitHub Pages. No database; kept mazes live in the browser.
 **Conversation:** `convo/convo v2.0.md` (open) · **Old version:** `V1/`
 
@@ -93,6 +93,7 @@ How hard they feel is a guess until Felix tries them. Number Hops and One-Way To
 | `js/art.js` · `js/sound.js` · `js/shelf.js` | Kitten and pieces · sounds made in the page · mazes kept in this browser |
 | `intro.html` · `101.html` · `js/learn.js` · `js/lesson-boards.js` | The two lessons and their boards |
 | `go.html` · `js/go.js` · `js/go-mazes.js` · `go/` | Mazes to go, and the PDF |
+| `js/go-play.js` · `js/go-data.js` | The rules and boards for playing the mazes to go |
 | `catalog.md` | Serials: what the digits mean, and the list |
 | `tools/` | Makes the mazes, boards and PDF. Not used by the pages |
 | `js/ui.js` · `css/app.css` | ⚙️, opt-in errors, version · the look |

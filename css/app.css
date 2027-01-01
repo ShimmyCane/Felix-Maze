@@ -1,5 +1,5 @@
 /* Felix Maze V2: pastel paper, bold ink lines, big touch targets. */
-:root { --paper: #f6f5e4; --ink: #3b3248; --mint: #c8f0e0; --peach: #ffd8b8; --coral: #ff9e8a; --lavender: #e3d7ff; --sun: #ffe58f; --line: 3px solid var(--ink); --pop: 0 4px 0 var(--ink);
+:root { --paper: #eef6ea; --ink: #3b3248; --mint: #c8f0e0; --peach: #ffd8b8; --coral: #ff9e8a; --lavender: #e3d7ff; --sun: #ffe58f; --line: 3px solid var(--ink); --pop: 0 4px 0 var(--ink);
   --ui: "Quicksand", system-ui, sans-serif; --hand: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -64,7 +64,11 @@ h2.shelfh { font: 400 30px var(--hand); margin: 26px 0 10px; }
 .gocards a { background: #fff; border: var(--line); border-radius: 20px 20px 20px 6px; box-shadow: var(--pop); padding: 8px 12px 10px; text-decoration: none; } .gocards svg { display: block; width: 100%; height: auto; } .gocards b { font: 400 27px/1.1 var(--hand); }
 .kind { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; } .kind h2 { font: 400 32px/1.1 var(--hand); margin: 0; } .gocards a { content-visibility: auto; contain-intrinsic-size: 260px 220px; } .gocards small { float: right; font-weight: 600; line-height: 30px; }
 .rule { font: 26px/1.2 var(--hand); margin: 2px 0 10px; }
-#page { position: relative; margin: 0 auto 12px; width: min(100%, calc((100dvh - 250px) * 1.5)); min-width: min(100%, 340px); background: #fff; border: var(--line); border-radius: 14px; overflow: hidden; }
+#page { position: relative; margin: 0 auto 12px; width: min(100%, calc((100dvh - 262px) * 1.5)); min-width: min(100%, 340px); background: #fff; border: var(--line); border-radius: 14px; overflow: hidden; }
+.rule + .tell { font: 24px/1.2 var(--hand); min-height: 29px; margin: 0 0 8px; } #one .rule { margin-bottom: 4px; } #pad { justify-content: center; margin-top: 12px; }
+.cats > g { transition: transform .1s linear; } .cats.no { animation: no .3s; } @keyframes no { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } } @media (prefers-reduced-motion: reduce) { .cats > g { transition: none; } .cats.no { animation: none; } }
+body.big .top, body.big .rule, body.big #about, body.big #code, body.big #print, body.big #steal { display: none; } body.big main { max-width: none; padding: 6px 8px 8px; } body.big #page { width: min(100%, calc((100dvh - 130px) * 1.53)); margin-bottom: 8px; } body.big .tools { justify-content: center; padding-right: 74px; }
+@media (max-width: 480px) { .tools .btn { padding: 8px 12px; font-size: 16px; } }
 #page svg { display: block; width: 100%; height: auto; touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; }
 
 /* photo page */

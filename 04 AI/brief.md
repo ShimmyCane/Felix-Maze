@@ -1,6 +1,6 @@
 # Felix Maze: AI brief
 
-**Updated:** 2027-01-01 · **Status:** V2 draft 2.3.0. V1 (generator) archived in `V1/`, its brief in `V1/04 AI/brief.md`.
+**Updated:** 2027-01-01 · **Status:** V2 2.4.0 (live since 2.3.0). V1 (generator) archived in `V1/`, its brief in `V1/04 AI/brief.md`.
 
 **Goal:** support Felix drawing his own mazes. Felix draws, the page plays. Rules in `CLAUDE.md`, design in `schematic.md`.
 

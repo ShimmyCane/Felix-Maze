@@ -1,7 +1,7 @@
 /* Gear, opt-in errors, version. */
 (function () {
   "use strict";
-  const VERSION = "2.3.0", errors = [], $ = id => document.getElementById(id);
+  const VERSION = "2.4.0", errors = [], $ = id => document.getElementById(id);
   const gear = document.createElement("button"); gear.className = "gear"; gear.textContent = "⚙️"; gear.setAttribute("aria-label", "Settings"); gear.setAttribute("aria-expanded", "false");
   const drawer = document.createElement("div"); drawer.className = "drawer"; drawer.hidden = true;
   drawer.innerHTML = `<div id="extra"></div><label><input type="checkbox" id="showErr"> Show errors</label><p>Felix Maze ${VERSION}. Photos never leave this device. Only mazes you keep are saved, in this browser.</p>`;

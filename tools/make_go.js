@@ -112,10 +112,26 @@ function boards() {
   return { plain: text(g, plain.l, 0, N - 1), isle: text(g, isle.l, 0, 22), loops: text(g, loops.l, 0, N - 1), one: text(g, one, 0, spiral[N - 1]) };
 }
 
-function all() {
-  const out = []; [whirlpool, inCat, keys, bridges, hops, town].forEach((f, k) => { seed = 20270101 + k * 7919; out.push(f()); });
-  seed = 424242; const b = boards(), go = out.map(m => ({ id: m.id, name: m.name, rule: m.rule, about: m.about, trick: m.trick, steps: m.steps, art: m.art, way: line(m.way) }));
-  return { mazes: out, go: "/* Made by tools/make_go.js. Do not edit by hand. */\nwindow.FMZGo = " + JSON.stringify(go) + ";\n", boards: "/* Made by tools/make_go.js. Do not edit by hand. # wall, S start, G star. */\nwindow.FMZBoards = " + JSON.stringify(b, null, 1) + ";\n" };
-}
-module.exports = { all };
-if (require.main === module) { const r = all(); fs.writeFileSync(path.join(__dirname, "../js/go-mazes.js"), r.go); fs.writeFileSync(path.join(__dirname, "../js/lesson-boards.js"), r.boards); r.mazes.forEach(m => console.log(m.id, "steps", m.steps, JSON.stringify(m.facts))); console.log(r.boards.slice(0, 2500)); }
+// ---- the list. A serial is theme, kind, 3 (made for V2) and a counter in hex that goes on from a fresh block, 401. Never reuse a counter; see catalog.md.
+const KINDS = ["", "Walls and islands", "Odd rooms", "Over and under", "Keys and doors", "Hops", "One way only", "Patterns", "Jumps", "Count and collect"];
+const P = require("./make_thirty.js")({ ART, INK, F, rnd, pick, shuffle, wall, icon, line, bfs, route, grow, tricky, best, grid, gridWalls, mid, hand, unDead, SHAPE });
+const LIST = [ // id, maker, theme, kind, trick card, seed
+  ["whirlpool", whirlpool, 4, 2], ["cat", inCat, 8, 1], ["keys", keys, 8, 4], ["bridges", bridges, 5, 3], ["hops", hops, 6, 5], ["town", town, 5, 6],
+  ["dogfish", 0, 8, 1, "loop"], ["rocket", 0, 8, 1, "loop"], ["trex", 0, 4, 1, "shape"], ["butterfly", 0, 3, 1, "shape"],
+  ["honey", 0, 4, 2, "fib"], ["pyramid", 0, 2, 2, "back"], ["mud", 0, 4, 2, "pool"], ["rings", 0, 4, 2, "back"], ["sunflower", 0, 4, 2, "pool"],
+  ["knot", 0, 3, 3, "bridge"], ["noodle", 0, 1, 3, "bridge"], ["castle", 0, 2, 4, "gate"], ["brittle", 0, 1, 4, "gate"], ["switches", 0, 5, 4, "gate"],
+  ["knight", 0, 6, 5, "way"], ["arrows", 0, 6, 5, "way"], ["gold", 0, 6, 5, "back"], ["waltz", 0, 7, 5, "mine"],
+  ["ice", 0, 4, 6, "loop"], ["noleft", 0, 5, 6, "loop"], ["train", 0, 5, 6, "fib"],
+  ["word", 0, 8, 7, "mine"], ["goat", 0, 4, 7, "fib"], ["feet", 0, 3, 7, "mine"], ["twins", 0, 3, 7, "mine"],
+  ["worm", 0, 5, 8, "gate"], ["tower", 0, 3, 8, "gate"], ["hotel", 0, 5, 8, "gate"], ["once", 0, 6, 9, "way"], ["coins", 0, 6, 9, "way"]
+];
+const OLD_FROM = { whirlpool: "Inspired by whirlpools", cat: "Inspired by Felix the cat", keys: "Inspired by adventure games", bridges: "Inspired by a bowl of spaghetti", hops: "Inspired by Sam Loyd (1841 to 1911)", town: "Inspired by Robert Abbott, maker of logic mazes" };
+function one(k) { const [id, f, theme, kind, trick] = LIST[k]; seed = f ? 20270101 + k * 7919 : 20270200 + k * 6007; const m = (f || P[id])(); return Object.assign({ from: OLD_FROM[id], trick }, m, { id, kind, code: `${theme}${kind}3-${(0x401 + k).toString(16).toUpperCase()}` }); }
+function pack(out) { seed = 424242; const b = boards(), go = out.map(m => ({ id: m.id, code: m.code, kind: m.kind, name: m.name, rule: m.rule, from: m.from, about: m.about, trick: m.trick, steps: m.steps, art: m.art, way: m.wayD || line(m.way) }));
+  return { mazes: out, go: "/* Made by tools/make_go.js. Do not edit by hand. */\nwindow.FMZKinds = " + JSON.stringify(KINDS) + ";\nwindow.FMZGo = [\n" + go.map(m => JSON.stringify(m)).join(",\n") + "\n];\n", boards: "/* Made by tools/make_go.js. Do not edit by hand. # wall, S start, G star. */\nwindow.FMZBoards = " + JSON.stringify(b, null, 1) + ";\n" }; }
+// each puzzle has its own seed, so they can be made side by side
+function all() { const { Worker } = require("worker_threads"), n = Math.max(1, Math.min(4, require("os").cpus().length)), out = []; let next = 0; return new Promise((ok, no) => { let left = LIST.length; for (let w = 0; w < n; w++) { const k = new Worker(__filename, { workerData: "go" }), give = () => next < LIST.length ? k.postMessage(next++) : k.terminate(); k.on("message", ([i, m]) => { out[i] = m; if (!--left) ok(pack(out)); give(); }); k.on("error", no); give(); } }); }
+module.exports = { all, one, LIST };
+const wt = require("worker_threads");
+if (wt.workerData === "go") wt.parentPort.on("message", k => { const t = Date.now(), m = one(k); m.ms = Date.now() - t; wt.parentPort.postMessage([k, m]); });
+else if (require.main === module) all().then(r => { fs.writeFileSync(path.join(__dirname, "../js/go-mazes.js"), r.go); fs.writeFileSync(path.join(__dirname, "../js/lesson-boards.js"), r.boards); r.mazes.forEach(m => console.log(m.code, m.id, "steps", m.steps, Math.round(m.ms / 100) / 10 + "s", Math.round(m.art.length / 1024) + "KB")); });

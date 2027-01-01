@@ -1,6 +1,6 @@
 # Felix Maze V2: Schematic
 
-**Status:** third draft (2.2.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
+**Status:** fourth draft (2.3.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
 **Platform:** plain HTML/CSS/JS, no build, GitHub Pages. No database; kept mazes live in the browser.
 **Conversation:** `convo/convo v2.0.md` (open) · **Old version:** `V1/`
 
@@ -46,7 +46,7 @@ Details, links and how sure we are: `research/maze_making.md`.
 | E | **My mazes** | A shelf of his named mazes on the home page. Later: print them as a real book to give away | Shelf **built**, book is a seed |
 | H | **What is a maze?** | Six small steps: a maze, a labyrinth, Ariadne's thread, choose the road, a hedge maze, now you | **Built** |
 | I | **Maze 101** | Seven steps: find forks and dead ends, two secret ways to solve, how to beat each one, build one, the fool test | **Built** |
-| J | **Mazes to go** | Six tricky mazes to solve, each a different kind. On screen with a finger, on paper, or as a PDF for the car | **Built** |
+| J | **Mazes to go** | 36 tricky mazes to solve, in nine kinds. On screen with a finger, on paper, or as a PDF for the car | **Built** |
 | F | **Maze mail** | Draw half, post it to a cousin or grandparent, they draw the other half | Seed, needs no code |
 | G | **Steal from a master** | One famous maze a month. Find one trick in it and use it | Seed |
 
@@ -66,6 +66,8 @@ Felix is advanced, and V1's "hard" mazes took him seconds. So these are hard in 
 | Spaghetti Bridges | 43 bridges, 11 of them on the way | Way unbroken |
 | Number Hops | A puzzle of numbers, after Sam Loyd (1898) and Robert Abbott | 41 hops at best |
 | One-Way Town | Never stuck, always circling, after Robert Abbott (1962) | 37 streets at best |
+
+Thirty more followed in 2.3.0 (`catalog.md` has the full list): egg there-and-back, mirror wings, three cats, brittle keys, swap switches, knight jumps, ice, trains, CAT CAT CAT, lifts and more.
 
 How hard they feel is a guess until Felix tries them. Number Hops and One-Way Town may be much harder than they look.
 
@@ -91,6 +93,7 @@ How hard they feel is a guess until Felix tries them. Number Hops and One-Way To
 | `js/art.js` · `js/sound.js` · `js/shelf.js` | Kitten and pieces · sounds made in the page · mazes kept in this browser |
 | `intro.html` · `101.html` · `js/learn.js` · `js/lesson-boards.js` | The two lessons and their boards |
 | `go.html` · `js/go.js` · `js/go-mazes.js` · `go/` | Mazes to go, and the PDF |
+| `catalog.md` | Serials: what the digits mean, and the list |
 | `tools/` | Makes the mazes, boards and PDF. Not used by the pages |
 | `js/ui.js` · `css/app.css` | ⚙️, opt-in errors, version · the look |
 | `js/testdrawing.js` · `tests/` | Two stand-in photos · reader tests and browser smoke test |

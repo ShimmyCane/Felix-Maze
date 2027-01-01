@@ -6,7 +6,7 @@
 - [ ] Try the camera on the iPad (needs the GitHub page)
 - [ ] Jimmy answers `convo/convo v2.0.md`
 
-- [ ] Which mazes to go were too easy, too hard, or dull? Replace those, keep the set at six
+- [ ] Which mazes to go were too easy, too hard, or dull? Replace those, swap them for a new idea with a new serial
 
 ## Next
 - [ ] Candy pieces with real Skittles in real light

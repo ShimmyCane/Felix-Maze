@@ -57,3 +57,12 @@ From search extracts, as above.
 - Number mazes: [Sam Loyd's Back from the Klondike, 1898](https://en.wikipedia.org/wiki/Back_from_the_Klondike); [Abbott's number maze](https://www.logicmazes.com/n1mz.html). Ours is a new puzzle with four directions, not eight.
 - One-way streets: [Robert Abbott's Traffic Maze in Floyd's Knob, 1962](https://en.wikipedia.org/wiki/Logic_maze). Ours uses simple one-way streets, not his turning rules.
 - The PDF uses the Patrick Hand font by Patrick Wagesreiter (SIL Open Font License 1.1).
+
+## 8. Facts in the blurbs of the thirty (2027-01-01)
+
+From search extracts.
+
+- [The Terrible Dogfish](https://en.wikipedia.org/wiki/The_Terrible_Dogfish) · [T. rex, 1902](https://www.amnh.org/explore/ology/ology-cards/003-tyrannosaurus-rex) · [Racetrack Playa](https://www.nps.gov/deva/learn/news/racetrack.htm) · [sunflower spirals](https://plus.maths.org/sunflowers) · [noodles of Lajia](https://www.nationalgeographic.com/history/article/4-000-year-old-noodles-found-in-china) (what they were made of is disputed, so not said)
+- [Bodiam Castle](https://en.wikipedia.org/wiki/Bodiam_Castle) · [old locks](https://historyfacts.com/science-industry/article/brief-history-of-keys) (the "4,000 years" claim is disputed, so not said) · [Shannon's mouse](https://www.technologyreview.com/2018/12/19/138508/mighty-mouse/amp/) · [al-Adli's knight's tour](https://mayhematics.com/t/1a.htm)
+- [Left turns](https://time.com/4727707/ups-no-left-turns/) · [Carroll's word game](https://en.wikipedia.org/wiki/Word_ladder) · [mountain goat hooves](https://www.nationalgeographic.com/animals/mammals/facts/mountain-goat) · [Einstein and Rosen](https://space.com/astronomy/wormholes-may-not-exist-weve-found-they-reveal-something-deeper-about-time-and-the-universe) · [Otis](https://time.com/4700084/elevator-patent-history-otis-safety) · [Hamilton's game](https://en.wikipedia.org/wiki/Icosian_game) · [Dudeney](https://mathshistory.st-andrews.ac.uk/Biographies/Dudeney/)
+- From general knowledge, not looked up: Verne, Merian, bees, Khufu, tree rings, the Book of Kells, the compass, the waltz, penguins, Stephenson, Klee, Taeuber-Arp, Escher.

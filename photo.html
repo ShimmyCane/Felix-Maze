@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Play your maze · Felix Maze</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=2.3.0">
+</head><body>
+<header class="top"><a class="btn" href="index.html" aria-label="Home">◀</a><h1>Play your maze</h1></header>
+<main class="board">
+  <div class="row" id="pick"><button class="btn go" id="live">📷 Camera</button><button class="btn" id="file">🖼️ Photo</button></div>
+  <div class="row" id="liveRow" hidden><button class="btn go" id="snap" disabled>Snap!</button><button class="btn" id="stop">Stop</button></div>
+  <p class="say" id="say" role="status"></p>
+  <div id="stage"><canvas id="view" width="640" height="440" aria-label="Your maze"></canvas><video id="video" playsinline muted></video></div>
+  <div class="bar" id="build" hidden><div class="tray" id="tray"></div><div class="row"><button class="btn go" id="go">▶ Play</button><button class="btn" id="pour">🪣 Pour paint</button><button class="btn" id="keep">📌 Keep it</button></div>
+    <form id="nameRow" hidden><input id="mazeName" maxlength="40" autocomplete="off" aria-label="Name of this maze" placeholder="What is it called?"><button class="btn on">Keep</button></form></div>
+  <div class="bar" id="playing" hidden><div class="row"><button class="btn" id="undo">↩ Back</button><button class="btn" id="giveup">🏳️ I'm lost!</button></div></div>
+  <div class="bar" id="after" hidden><div class="row"><button class="btn go" id="next">🐾 Next player</button><button class="btn" id="again">👀 Watch again</button><button class="btn" id="change">🧩 Change it</button></div></div>
+  <input type="file" id="input" accept="image/*" hidden>
+</main>
+<script src="js/ui.js?v=2.3.0"></script>
+<script src="js/art.js?v=2.3.0"></script>
+<script src="js/sound.js?v=2.3.0"></script>
+<script src="js/shelf.js?v=2.3.0"></script>
+<script src="js/reader.js?v=2.3.0"></script>
+<script src="js/testdrawing.js?v=2.3.0"></script>
+<script src="js/photo.js?v=2.3.0"></script>
+</body></html>

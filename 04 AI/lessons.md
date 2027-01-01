@@ -54,3 +54,18 @@
 ## 2026-11-09 (attribution rule, all sub-projects)
 
 - Jimmy's art rule was about **attribution**, not about artists being historical. Every "inspired by" names its source and comes with a short blurb pitched a couple of years above Felix's reading level, so the activity teaches something. Living artists are fine with attribution. Applied to the maze docs, Learning to Draw (an `about` line on all 50 sheets), Learning Kangaroo (a note on the contest) and Paper Airplanes (an about box on each plane). The maze generator's `living: true` gate is unchanged until Jimmy says which retired designs to bring back.
+
+## 2027-01-01 (V2)
+
+- **The product was aimed at the wrong verb.** V1 perfected mazes to solve; Felix likes to draw them. Ask what the child does unprompted before building supply.
+- **Stop the walk around the outside** of a hand-drawn maze by rolling a ball wider than the paths in from the photo's edge: what it reaches is outside. Works with doors in the outer wall.
+- **Gap tolerance is clearance.** Keeping the walker a few pixels from ink closes pencil gaps without altering the drawing.
+- **Tests that compare two results must also check that each is valid.** "Same with and without shadow" passed because both said no way through: the test maze itself was unsolvable.
+- **"Not good enough" on 2.0.0:** it explained ideas instead of letting a child feel them. Act a trick out; give the drawing life, pieces and an audience; build the concept you called strongest instead of listing it.
+- **Find pencil lines by "darker on both sides"** (local closing), not "darker than average": a hard shadow edge passes the second test, not the first.
+- **Check the test scene matches the child's work.** V1 notes said free-flowing mazes; the first stand-in was all right angles.
+- **Hard is a kind, not a size.** For an advanced child, change what the puzzle asks (islands, keys that send you back, one-way streets, numbers), then search many candidates for the trickiest and solve each again with separate code.
+- **Every printable needs the house template:** title, tracking serial, and a source and blurb at the bottom. Jimmy expects it without asking. _(2.3.0)_
+- **Check each claim a sheet makes about itself with other code.** "No dead ends" was false in one corner of the rocket, because the maker had skipped cells the outline left with one way in.
+- **Check blurb facts before printing.** Search showed two well-known "facts" were shaky (a 4,000-year-old lock, goats on 60-degree slopes); they were left out.
+- **Eight directions make short puzzles.** In number hops, more choices meant a way out in 3 hops. Taking turns between straight and slanted hops made it 11.

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Play your maze · Felix Maze</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=2.0.0">
+</head><body>
+<header class="top"><a class="btn" href="index.html" aria-label="Home">◀</a><h1>Play your maze</h1></header>
+<main>
+  <div class="row" id="pick"><button class="btn go" id="live">📷 Camera</button><button class="btn" id="file">🖼️ Photo</button></div>
+  <div class="row" id="liveRow" hidden><button class="btn go" id="snap" disabled>Snap!</button><button class="btn" id="stop">Stop</button></div>
+  <p class="say" id="say" role="status">Draw a maze on paper with a dark pen. Then show it to me.</p>
+  <div id="stage"><canvas id="view" width="640" height="440" aria-label="Your maze"></canvas><video id="video" playsinline muted></video></div>
+  <div class="row" id="play" hidden style="margin-top:12px"><button class="btn" id="undo">↩ Back</button><button class="btn" id="again">⟲ Start over</button><button class="btn" id="where" aria-pressed="false">🔍 Where can the cat go?</button><button class="btn" id="move">📍 Move start and finish</button></div>
+  <input type="file" id="input" accept="image/*" hidden>
+</main>
+<script src="js/ui.js?v=2.0.0"></script>
+<script src="js/reader.js?v=2.0.0"></script>
+<script src="js/testdrawing.js?v=2.0.0"></script>
+<script src="js/photo.js?v=2.0.0"></script>
+</body></html>

@@ -1,115 +1,78 @@
-# Felix Maze — Schematic
+# Felix Maze V2: Schematic
 
-**Status:** Bank restarted in batch 10: ten solution-first puzzles (levels 2, 4, 5, 6, 7). Old bank deleted after flags (too easy). Not yet printed or tried with Felix.
-**Owner:** Jimmy
-**Platform:** plain HTML/CSS/JS, no build, GitHub Pages. Sheets print on US Letter, landscape, black and white.
-**Conversation:** `convo/convo v0.1.md` (answered), `convo/convo v0.2.md` (open), `convo/convo v0.3.md`, `convo/convo v0.4.md` (this round)
+**Status:** first draft (2.0.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
+**Platform:** plain HTML/CSS/JS, no build, GitHub Pages. No database.
+**Conversation:** `convo/convo v2.0.md` (open) · **Old version:** `V1/`
 
-## Purpose
+## Why start again
 
-Felix loves drawing his own free-flowing mazes. Felix Maze makes mazes for him in many different styles (art, nature, systems, music, famous and classical mazes) so he sees how wide the idea of a maze can be, without being boxed in. Felix also draws a few lines and the computer grows mazes from them for him to pick and keep.
+V1 made mazes *for* Felix. He loves mazes, but what he likes is *drawing* them. More computer mazes give him more to solve and nothing to invent. So V2 turns it around:
 
-## Pages
+> **Felix draws. The page plays.**
 
-| Page | What it does |
+| The computer may | The computer may not |
 |---|---|
-| `index.html` | Home: Print a pack, Library, Make a maze, Answers, ⭐ puzzle of the day, 🏆 top five, 🔧 to rework |
-| `pack.html` | Print a pack: 10 puzzles = 5 sheets, double-sided. Pairs pages front/back, chooses short-edge or long-edge flip (long edge turns the backs upside down for you), a 🧪 test sheet to learn how the printer flips, swap any puzzle, remembers what's printed |
-| `rework.html` | Puzzles to rework: flagged by hand (🚩) and ones the generator couldn't finish; copy/download the list for `fix_puzzles`; mark fixed or fine |
-| `library.html` | Every maze as a card with a picture (drawn as it scrolls into view). Search, sort (number, joy, level, newest), tag groups: level, theme, how it was made, things in it. Flagged ones are marked 🚩. Built on the Detail Library's search + tags + cards idea |
-| `sheet.html?code=810-001` | One sheet, ready to print. ◀ ▶ through the bank. 🚩 Flag. ⚙️ shows a small answer key (JPEG, downloadable), Felix's faces, and scores; none of it prints |
-| `play.html` | 🚗 Drive a maze: drag a finger (or arrow keys) along the passages; a dot marks each square the cat has stood on (one color, green on reaching the finish). Dead ends and turn-arounds are kept. On a win the replay walks the drive at one even beat, and each dot appears as the cat reaches its square. ⋯ on phones opens the buttons; ⛶ Focus shows only the maze. 💡 hint, ↩ back, ⟲ start over, 🚩 flag. Rules live in `js/play.js` (Driver: steps only through open passages) |
-| `about.html` | About: theory of mazes, a live "dials" lab, levels and joy, the art and inspirations (always attributed, with a short blurb), ways to play, an idea box (saved on this device, copy to paste into a chat), references |
-| `prototypes.html` | 🧪 Ten digital-only ideas (`js/proto.js`): tabletop, fly-through, globe, drum, donut, cube, shifting maze, spinning rings, tower, flood. Plain canvas with a small 3D projection; not part of the bank |
-| `answer.html` | Type a maze number; the right path draws itself and the start character walks it. 🐢 slow, ↻ again |
-| `print.html` | Published sheets that aren't flagged (or a list of codes), one per page |
-| `make.html` | Felix draws → 5 spring sprouts → pick 1–2 → bake into summer mazes → try options → save |
-| `research/index.html` | Research explainer and maze lab (round 1) |
+| Show one trick, as one small move | Draw a maze, or finish his |
+| Turn his paper into a game | Fix, smooth or move his lines |
+| Show where the cat can go | Say right, wrong, or how good it is |
+| Ask one question | Give a list of improvements |
 
-## The sheet
+## The loop
 
-- Letter landscape, 11 × 8.5 inches; drawing units are 1/100 inch (1100 × 850).
-- Top: "Felix Maze #810-001". Bottom: "Felix Maze #810-001 · name · inspired by … · one fun line".
-- No answer key, solved-by line, stars or coloring space on the printed sheet.
-- Few words: only where they're part of the puzzle.
+**Pick a trick → draw on paper → photograph it → someone plays it → ask one question → draw again.**
 
-## Numbering
+The scaffold is meant to fall away: first a trick card, then his own trick, then a blank page. If he skips the cards and just draws, it is working.
 
-`family · level · source - counter`, in hex: **810-001** = story world, level 1, made by the computer, maze 1. Details in `catalog.md`.
+## What the research says
 
-## Difficulty 1–5
+Details, links and how sure we are: `research/maze_making.md`.
 
-| Level | Cell size | Feel |
+| Question | Finding | What we do with it |
 |---|---|---|
-| 1 | 1.0 in | Warm-up, long winding halls |
-| 2 | 0.8 in | A few real choices |
-| 3 | 0.64 in | Several forks, a loop or two |
-| 4 | 0.5 in | Long wrong turns, more loops |
-| 5 | 0.38 in | A big one |
+| How do people make mazes? | The way through first, then false paths. Christopher Berg works with areas joined by *bottlenecks*, and *vortexes* where several roads meet | Nine trick cards |
+| Can AI make mazes now? | Image models still break them: on one 2026 test the three models scored about 28 to 33 out of 100 on maze tracks. Ordinary code does it perfectly, but that only makes more sheets to solve | Ordinary code reads and plays. No AI model inside |
+| What helps children? | Lessons agree: draw, test, swap with a friend. Research on children making their own problems is encouraging. No study found on maze drawing itself | Testing and swapping are the heart of it |
+| Does AI help children create? | Mixed. Some students stopped exploring after leaning on it | One nudge at a time, easy to ignore |
+| Who else does this? | r/mazes has hand-drawn work; magazines take some children's art | Family first, then a parent posts if Felix wants |
 
-The bank is a mixed bag, not easy to hard. The computer guesses each maze's level from the research measures (`rubric.md`); the sheet's level must match. Felix's faces (😴 😊 😣 in each sheet's ⚙️) set his sweet spot.
+## Concepts
 
-## Joy and checks
+| | Concept | What it is | Status |
+|---|---|---|---|
+| A | **Play your maze** | Photo or live camera. His drawing is the board and a cat walks in it. A green Skittle marks the start and a red one the finish, read by colour as in Felix skittles | **Draft built** |
+| B | **Trick cards** | One move per card, with a nearly empty page to print. The last card is his own trick | **Draft built** |
+| C | **Watch them get lost** | Someone plays his maze, then he sees their trail, wrong turns and all. He finds out which trick worked | **Next**, if A reads his real drawings |
+| D | **Candy pieces** | Skittles as maze parts: yellow to collect, purple is a door, orange is a monster. He moves the candy and the game changes, without redrawing | Seed |
+| E | **Felix's maze book** | His mazes with his titles and his named tricks, printed as a real book to give away | Seed |
+| F | **Maze mail** | Draw half, post it to a cousin or grandparent, they draw the other half | Seed, needs no code |
+| G | **Steal from a master** | One famous maze a month. Find one trick in it and use it | Seed |
 
-- `rubric.md`: Looking, Doing, Solving, the three moments of a maze. `js/score.js` gives the computer's guess for each, shown in a sheet's ⚙️.
-- The red answer line is checked against every wall as drawn. A maze that fails is never published: the catalog check fails, and baking a doodle keeps only clean versions.
-- White space: every maze sits well inside the page, about 7 × 5.5 inches at most.
-- Treats along the way (crumbs, drops, leaves, stars, hearts): three on the right path, two at the ends of wrong turns.
+**Recommended order:** A and B now, then C. C is the strongest idea here: watching a real person get lost teaches more about maze-making than any tip. E gives it somewhere to end up. D is the most playful, and waits until candy reads well from real photos.
 
-## Engine (`js/`)
+Left out on purpose: AI drawing or finishing a maze, a "maze score", streaks, more worksheets.
+
+## Live Photo maze: how it works
+
+`js/reader.js` (no library, no AI, nothing uploaded):
+
+1. Shrink the picture to 720 px. Mark pixels darker than the paper *around them*, so a shadow isn't a wall.
+2. Find a round green and a round red spot for start and finish. Otherwise he taps them.
+3. Measure the typical path width. Keep the cat a little away from walls, so a tiny pencil gap is not a door (adjustable in ⚙️).
+4. Work out what is outside the drawing, so the cat can't just walk around it.
+5. The cat follows a finger only through white paper.
+
+**Limits:** dark pen on plain white paper, filling most of the picture. Lined or squared paper will read as walls. Drawn bridges don't work: the cat sees a crossing as walls. Coloured-in areas may read as walls. Very wide doors in the outer wall may let the "outside" leak in.
+
+## Files
 
 | File | What it holds |
 |---|---|
-| `engine.js` | Cell graphs (square grid, hexagons, rings and spokes), shape masks, growing-tree maze growth with doodle hooks (walls to keep, a path to carve, a direction to follow, early stop), braiding (loops), weaving (bridges), solving, entrances |
-| `sheet.js` | Levels, families, codes, the ten styles (geometry + look + start/finish + decorations), rendering (walls, hedges, double lines, ribbons and tunnels, subway lines, swirl warp, hand wobble), the worksheet layout |
-| `art.js` | The characters and props as simple line drawings (`characters.md`) |
-| `doodle.js` | Felix's lines read five ways, each with a theme |
-| `score.js` | Difficulty measures, level guess, joy scores (rubric.md) |
-| `common.js` | ⚙️ drawer (database sign-in, sync, check), error panel, the bank (catalog + this device, minus retired), flags, picking (puzzle of the day, top five, packs), JPEG pictures drawn on scroll, Felix's log and sweet spot, best-of-several baking |
-| `config.js` | The Family project's URL and publishable key (the same ones Adventure ships; RLS protects the data) |
-| `data/catalog.js` | The published bank: one recipe per maze |
-| `data/scores.js` | Computed scores per maze (written by `tools/score_catalog.js`) |
-| `data/rework.js` | Puzzles the generator couldn't finish (for `fix_puzzles`) |
+| `index.html` · `tricks.html` · `photo.html` | Home (two doors) · trick cards and printing · play your maze |
+| `js/reader.js` · `js/photo.js` | Reads the drawing · camera, touch and the cat |
+| `js/tricks.js` | The cards: one row each |
+| `js/ui.js` · `css/app.css` | ⚙️, opt-in errors, version · the look |
+| `js/testdrawing.js` · `tests/` | A wobbly stand-in photo · reader tests and browser smoke test |
 
-A recipe always rebuilds the same maze, answer and animation, so the bank stores recipes, not pictures.
+## How we'll know it works
 
-## Doodle to maze
-
-- Draw with a finger or Apple Pencil. Lines stay on the device as a draft.
-- **Spring:** 5 sprouts, each grown about a third of the way. Each reads the lines a different way: walls, the way through, the shape, a river, the direction of the halls. Each gets a different theme: bold, hedges, tunnels, swirls, fine lines.
-- **Summer:** pick 1–2 and bake. Each becomes a full maze with options: another try (new seed), another look (theme), answer on/off, a name. Save adds it to the bank with source 1 in its code.
-- Saved on the device for now; Supabase later.
-
-## Flags and picking
-
-- **🚩 Flag** on a sheet: pick what's wrong (answer looks wrong, too hard, too easy, doesn't look good, not suitable, other) and add a note. Saved on the device, and in the database (`fmz_flags`) once signed in with the family account in ⚙️.
-- A flagged puzzle is **never** picked as the puzzle of the day, in the top five, in a pack, or in "print all". It stays in the library, marked 🚩.
-- **`fix_puzzles`** (skill, `02 Refs/Skills/fix_puzzles.md`) reads the open flags and the generator's unfinished list, decides repair vs. replace, re-checks, and closes the flags.
-- **Puzzle of the day:** same puzzle all day on every device, chosen from eligible puzzles (passed every check, not flagged, not retired) near Felix's sweet spot.
-- **Top five:** eligible puzzles ranked by the computer's joy score.
-- **Pack:** 10 puzzles never printed before, levels clustered around Felix's sweet spot, different themes next to each other, never two of the same design.
-
-## Duplex printing
-
-A pack is page 1 (front of sheet 1), page 2 (its back), and so on, one puzzle per page, no blank pages. For a landscape page the printer must flip on the **short edge** (like turning a page) for the back to read upright. If your printer flips on the long edge, pick that on the pack page: the backs are printed rotated 180° so they still read upright. The test sheet is two pages with an arrow pointing to the top, to learn which your printer does.
-
-## Data
-
-Supabase **Family** project, app `felix-maze`, tables prefixed `fmz_`:
-- `fmz_flags`: **live** (`supabase/002_flags.sql`, applied 2026-10-28 after a rolled-back test; RLS on, registered).
-- `fmz_mazes`, `fmz_doodles`, `fmz_characters`: written, not applied (`supabase/001_felix_maze.sql`).
-- Flags are kept on the device first and synced when signed in (the family sign-in from Adventure carries over on the same site). The pages work fully offline.
-
-## Rules
-
-- Public repo: Felix's first name only. No age, school or photos. Scans of his drawings go in `private/` (not committed).
-- Art is "inspired by", never traced, always attributed with a short blurb (living artists are fine with attribution). Felix the cat is our own striped kitten, not the cartoon (`characters.md`).
-- Every maze passes `qc.md` before it's published.
-
-## Sub-projects
-
-`learning-to-draw/`, `learning-kangaroo/` and `paper-airplanes/` live in this repo for now, linked from the home page's More tiles. Each is self-contained (own css, js, data, tools, docs, `supabase/`), so it can be copied out to its own repo later.
-
-## Planning files
-
-`inspirations.md` (100 maze types) · `maze_research.md` · `variations.md` · `todo.md` · `characters.md` · `catalog.md` · `qc.md` · `rubric.md`
+Not by minutes on the page. Did he draw another one? Did he use a trick his own way, or name one? Did he ask someone to try it? If he only plays with the camera and draws less, we change it.

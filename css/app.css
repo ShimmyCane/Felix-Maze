@@ -1,5 +1,5 @@
 /* Felix Maze V2: pastel paper, bold ink lines, big touch targets. */
-:root { --paper: #fff3ec; --ink: #3b3248; --mint: #c8f0e0; --peach: #ffd8b8; --coral: #ff9e8a; --lavender: #e3d7ff; --sun: #ffe58f; --line: 3px solid var(--ink); --pop: 0 4px 0 var(--ink);
+:root { --paper: #fdf4e3; --ink: #3b3248; --mint: #c8f0e0; --peach: #ffd8b8; --coral: #ff9e8a; --lavender: #e3d7ff; --sun: #ffe58f; --line: 3px solid var(--ink); --pop: 0 4px 0 var(--ink);
   --ui: "Quicksand", system-ui, sans-serif; --hand: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -18,9 +18,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 8px 18px 100px; }
 
 /* home */
 .hero { display: block; border: var(--line); border-radius: 30px 30px 30px 10px; box-shadow: 0 6px 0 var(--ink); overflow: hidden; background: var(--mint); }
-.hero svg { overflow: visible; display: block; width: 100%; height: auto; max-height: 46vh; }
+.hero svg { overflow: visible; display: block; width: 100%; height: auto; max-height: 36vh; }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 8px; }
 .doors .btn { min-height: 76px; font: 400 30px/1.05 var(--hand); }
+@media (max-width: 480px) { .doors .btn { font-size: 25px; } }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .more .btn { min-height: 64px; font: 400 24px/1.05 var(--hand); text-align: center; } .more .btn:nth-child(1) { background: var(--sun); } .more .btn:nth-child(2) { background: var(--lavender); } .more .btn:nth-child(3) { background: var(--peach); }
+@media (max-width: 480px) { .more { grid-template-columns: 1fr; } }
 h2.shelfh { font: 400 30px var(--hand); margin: 26px 0 10px; }
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px 18px; }
 .pin { position: relative; background: #fff; border: var(--line); padding: 9px 9px 6px; box-shadow: var(--pop); border-radius: 6px; }
@@ -44,6 +47,24 @@ h2.shelfh { font: 400 30px var(--hand); margin: 26px 0 10px; }
 .sheet { display: none; }
 
 .idea { font: 34px/1.15 var(--hand); background: var(--sun); border: var(--line); border-radius: 20px; padding: 12px 18px; margin: 0 0 16px; }
+
+/* lessons */
+.lesson { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; align-items: center; background: #fff; border: var(--line); border-radius: 26px 26px 26px 8px; box-shadow: 0 6px 0 var(--ink); padding: 20px; }
+.lesson svg { display: block; width: 100%; height: auto; max-height: 62vh; touch-action: manipulation; }
+.lesson h2 { font: 400 40px/1.05 var(--hand); margin: 0 0 8px; } .lesson p { margin: 0 0 12px; font-size: 20px; }
+.lesson .turn { background: var(--sun); border: 2.5px dashed var(--ink); border-radius: 14px; padding: 10px 14px; font: 24px/1.2 var(--hand); } .lesson small { display: block; font-weight: 500; margin-bottom: 12px; }
+.lesson .tell { font: 24px/1.2 var(--hand); min-height: 29px; }
+.steps .btn { white-space: nowrap; } .steps { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-right: 74px; } .dots { display: flex; gap: 7px; } .dots i { width: 14px; height: 14px; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; } .dots i.on { background: var(--coral); }
+@media (max-width: 760px) { .lesson { grid-template-columns: 1fr; gap: 12px; } .lesson svg { max-height: 44vh; } .lesson h2 { font-size: 34px; } }
+
+@media (max-width: 480px) { .steps { gap: 6px; } .dots { gap: 4px; } .dots i { width: 11px; height: 11px; border-width: 2px; } }
+
+/* mazes to go */
+.gocards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 16px; }
+.gocards a { background: #fff; border: var(--line); border-radius: 20px 20px 20px 6px; box-shadow: var(--pop); padding: 8px 12px 10px; text-decoration: none; } .gocards svg { display: block; width: 100%; height: auto; } .gocards b { font: 400 27px/1.1 var(--hand); }
+.rule { font: 26px/1.2 var(--hand); margin: 2px 0 10px; }
+#page { position: relative; margin: 0 auto 12px; width: min(100%, calc((100dvh - 250px) * 1.5)); min-width: min(100%, 340px); background: #fff; border: var(--line); border-radius: 14px; overflow: hidden; }
+#page svg { display: block; width: 100%; height: auto; touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; }
 
 /* photo page */
 .tray { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -74,6 +95,7 @@ video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events:
 @media print {
   body { background: #fff; } .top, main, .gear, .drawer, #errors { display: none !important; }
   .sheet { display: flex; flex-direction: column; height: 7.6in; }
+  .pages .sheet { break-after: page; } .pages .sheet:last-child { break-after: auto; } .pages .sheet > svg { flex: 1; min-height: 0; width: 100%; } .sheet .top2 { font: 15pt/1.25 var(--hand); text-align: center; } .sheet .top2 b { font-size: 22pt; font-weight: 400; } .sheet .keys { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: .1in; } .sheet .keys div { min-height: 0; display: flex; flex-direction: column; font: 12pt var(--hand); text-align: center; } .sheet .keys svg { flex: 1; min-height: 0; width: 100%; }
   .sheet .strip { display: flex; gap: .2in; align-items: center; height: 1.05in; font: 17pt/1.2 var(--hand); }
   .sheet .strip svg { height: 1in; width: auto; } .sheet .strip b { font-size: 22pt; font-weight: 400; display: block; }
   .sheet .blank { flex: 1; }

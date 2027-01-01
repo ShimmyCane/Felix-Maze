@@ -1,6 +1,6 @@
 # Felix Maze V2: Schematic
 
-**Status:** second draft (2.1.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
+**Status:** third draft (2.2.0), 2027-01-01. Tested on drawn stand-ins only: no real pencil, paper, iPad or Felix yet.
 **Platform:** plain HTML/CSS/JS, no build, GitHub Pages. No database; kept mazes live in the browser.
 **Conversation:** `convo/convo v2.0.md` (open) · **Old version:** `V1/`
 
@@ -12,7 +12,7 @@ V1 made mazes *for* Felix. He loves mazes, but what he likes is *drawing* them. 
 
 | The computer may | The computer may not |
 |---|---|
-| Show one trick, as one small move | Draw a maze, or finish his |
+| Show one trick, as one small move | Draw a maze in place of his, or finish his |
 | Turn his paper into a game | Fix, smooth or move his lines |
 | Show where the cat can go | Say right, wrong, or how good it is |
 | Ask one question | Give a list of improvements |
@@ -44,12 +44,30 @@ Details, links and how sure we are: `research/maze_making.md`.
 | C | **Watch them get lost** | After each turn the walk replays with a "?" where his maze fooled someone. Up to four players together | **Built** |
 | D | **Pieces** | He adds fish, ghosts, keys and doors, by finger or with candy on the paper: green cat, red star, yellow fish, purple ghost | **Built** (candy not tried with real Skittles) |
 | E | **My mazes** | A shelf of his named mazes on the home page. Later: print them as a real book to give away | Shelf **built**, book is a seed |
+| H | **What is a maze?** | Six small steps: a maze, a labyrinth, Ariadne's thread, choose the road, a hedge maze, now you | **Built** |
+| I | **Maze 101** | Seven steps: find forks and dead ends, two secret ways to solve, how to beat each one, build one, the fool test | **Built** |
+| J | **Mazes to go** | Six tricky mazes to solve, each a different kind. On screen with a finger, on paper, or as a PDF for the car | **Built** |
 | F | **Maze mail** | Draw half, post it to a cousin or grandparent, they draw the other half | Seed, needs no code |
 | G | **Steal from a master** | One famous maze a month. Find one trick in it and use it | Seed |
 
 **Next:** try it on his real drawings. Then the book (E), because a maker needs somewhere for finished work to go.
 
 Left out on purpose: AI drawing or finishing a maze, a "maze score", streaks, more worksheets. The "?" is about the person playing, never a mark on Felix. Turning back for a fish, a key or a ghost doesn't count as fooled.
+
+## Mazes to go
+
+Felix is advanced, and V1's "hard" mazes took him seconds. So these are hard in different ways, not just bigger:
+
+| Maze | Why it is tricky | Checked |
+|---|---|---|
+| The Whirlpool | Long spiral way; heading for the star is often wrong | No wall crossed, no way around |
+| Inside the Giant Cat | The star is on an island | One hand on the wall fails, both hands |
+| Three Keys | Each door sends you back across the maze | 540 squares at best; every key needed |
+| Spaghetti Bridges | 43 bridges, 11 of them on the way | Way unbroken |
+| Number Hops | A puzzle of numbers, after Sam Loyd (1898) and Robert Abbott | 41 hops at best |
+| One-Way Town | Never stuck, always circling, after Robert Abbott (1962) | 37 streets at best |
+
+How hard they feel is a guess until Felix tries them. Number Hops and One-Way Town may be much harder than they look.
 
 ## Live Photo maze: how it works
 
@@ -71,6 +89,9 @@ Left out on purpose: AI drawing or finishing a maze, a "maze score", streaks, mo
 | `js/reader.js` · `js/photo.js` | Reads the drawing, finds where a walker turned back · the board, pieces, playing, replay, camera |
 | `js/tricks.js` | The cards (one row each), the silly ideas, the acting kitten |
 | `js/art.js` · `js/sound.js` · `js/shelf.js` | Kitten and pieces · sounds made in the page · mazes kept in this browser |
+| `intro.html` · `101.html` · `js/learn.js` · `js/lesson-boards.js` | The two lessons and their boards |
+| `go.html` · `js/go.js` · `js/go-mazes.js` · `go/` | Mazes to go, and the PDF |
+| `tools/` | Makes the mazes, boards and PDF. Not used by the pages |
 | `js/ui.js` · `css/app.css` | ⚙️, opt-in errors, version · the look |
 | `js/testdrawing.js` · `tests/` | Two stand-in photos · reader tests and browser smoke test |
 

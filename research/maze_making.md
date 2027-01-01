@@ -46,3 +46,14 @@
 | [itch.io maze hub](https://itch.io/t/1092815/maze-hub) | Showing only mazes you made | Same |
 | [Cricket Media](https://cricketmedia.com/submission-guidelines) contests, [Whirligig](https://magazine.byu.edu/?p=47183) | Children's art in a real magazine | Check they are still open, and the age limits. Highlights says it is closed to submissions |
 | A maze artist, by letter | Ask one question and send one maze | A parent writes. None contacted |
+
+## 7. Facts used in the lessons and mazes to go (2027-01-01)
+
+From search extracts, as above.
+
+- Hampton Court's hedge maze: planted about 1690; sources differ between 1689 and 1695 ([Guinness](https://guinnessworldrecords.com/world-records/66467-oldest-maze-hedge-maze), [Wikipedia](https://en.wikipedia.org/wiki/Hampton_Court_Maze)).
+- Ariadne's thread and the coins of Knossos: [World History Encyclopedia](https://www.worldhistory.org/article/209/theseus--the-minotaur-more-than-a-myth/).
+- One hand on the wall, why islands beat it, and filling dead ends: [maze-solving algorithms](https://en.wikipedia.org/wiki/Maze-solving_algorithm).
+- Number mazes: [Sam Loyd's Back from the Klondike, 1898](https://en.wikipedia.org/wiki/Back_from_the_Klondike); [Abbott's number maze](https://www.logicmazes.com/n1mz.html). Ours is a new puzzle with four directions, not eight.
+- One-way streets: [Robert Abbott's Traffic Maze in Floyd's Knob, 1962](https://en.wikipedia.org/wiki/Logic_maze). Ours uses simple one-way streets, not his turning rules.
+- The PDF uses the Patrick Hand font by Patrick Wagesreiter (SIL Open Font License 1.1).

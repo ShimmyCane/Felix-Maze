@@ -8,10 +8,13 @@ Purpose: help Felix draw his own mazes, and make them better his own way. **Feli
 - `V1/` is the old maze generator: an archive. Don't extend it or link Felix to it as the main thing. Its rules are in `V1/CLAUDE.md`.
 
 Run: open `index.html` (no build, no server; the live camera may need https, so use the GitHub page for it).
-Check: `node tests/reader_test.js` and `node tests/smoke.js [folder for screenshots]`.
+Check: `node tests/reader_test.js`, `node tests/go_test.js` and `node tests/smoke.js [folder for screenshots]`.
 
 Rules:
-- **The computer never draws a maze for Felix,** finishes his, or repairs a line. It may show one trick, play his maze, show where the cat can go and where a player got fooled, and ask one question.
+- **The computer never draws a maze in place of Felix's,** finishes his, or repairs a line. One exception, asked for by Jimmy (2027-01-01): `go.html`, a small set of tricky mazes to solve on the go. Keep it small: each maze is a different kind, credits its idea, and links to the trick behind it. Never a bank.
+- Lessons (`intro.html`, `101.html`) show tiny boards to explain one idea; the 101 claims about a board are checked by `tests/go_test.js`.
+- Mazes to go and lesson boards are made by `node tools/make_go.js`, then `node tools/make_pdf.js <font folder>`. Don't edit `js/go-mazes.js` or `js/lesson-boards.js` by hand.
+- With his own mazes, the page may show one trick, play his maze, show where the cat can go and where a player got fooled, and ask one question.
 - No score, star rating, level or "better" from the machine. Felix and the people who play his maze decide.
 - Paper first. Tricks show one move, never a whole maze to copy.
 - Say what is seen, not what is wrong: a maze with no way through may be a joke on purpose.

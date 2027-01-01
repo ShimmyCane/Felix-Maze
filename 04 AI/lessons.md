@@ -64,3 +64,4 @@
 - **"Not good enough" on 2.0.0:** it explained ideas instead of letting a child feel them. Act a trick out; give the drawing life, pieces and an audience; build the concept you called strongest instead of listing it.
 - **Find pencil lines by "darker on both sides"** (local closing), not "darker than average": a hard shadow edge passes the second test, not the first.
 - **Check the test scene matches the child's work.** V1 notes said free-flowing mazes; the first stand-in was all right angles.
+- **Hard is a kind, not a size.** For an advanced child, change what the puzzle asks (islands, keys that send you back, one-way streets, numbers), then search many candidates for the trickiest and solve each again with separate code.
